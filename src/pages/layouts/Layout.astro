@@ -1,3 +1,41 @@
+---
+interface Props {
+	title: string;
+	activePage?: string;
+}
+
+const { title, activePage = '' } = Astro.props;
+---
+
+<!doctype html>
+<html lang="de">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<title>{title} – Sternenhimmel Hildesheim</title>
+	</head>
+	<body>
+		<header>
+			<div class="container header-content">
+				<a href="/" class="site-title">Sternenhimmel Hildesheim</a>
+				<nav aria-label="Hauptnavigation">
+					<ul class="nav-links">
+						<li><a href="/" class={activePage === 'aktuelles' ? 'active' : ''}>Aktuelles</a></li>
+						<li><a href="/kataloge" class={activePage === 'kataloge' ? 'active' : ''}>Beobachtungskataloge</a></li>
+						<li><a href="/objekte" class={activePage === 'objekte' ? 'active' : ''}>Objekte zum Aufnehmen</a></li>
+						<li><a href="/technik" class={activePage === 'technik' ? 'active' : ''}>Technik</a></li>
+						<li><a href="/wissen" class={activePage === 'wissen' ? 'active' : ''}>Wissen über das Universum</a></li>
+					</ul>
+				</nav>
+			</div>
+		</header>
+
+		<main class="container">
+			<slot />
+		</main>
+
 		<footer>
 			<div class="container footer-content">
 				<p>&copy; 2026 Sternenhimmel Hildesheim</p>
@@ -31,3 +69,147 @@
 		</script>
 	</body>
 </html>
+
+<style is:global>
+	:root {
+		--bg: #0b0e17;
+		--card-bg: #131926;
+		--text: #e2e8f0;
+		--text-muted: #94a3b8;
+		--accent: #60a5fa;
+		--border: #1e293b;
+	}
+
+	* {
+		box-sizing: border-box;
+		margin: 0;
+		padding: 0;
+	}
+
+	body {
+		font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+		background-color: var(--bg);
+		color: var(--text);
+		line-height: 1.6;
+		display: flex;
+		flex-direction: column;
+		min-height: 100vh;
+	}
+
+	.container {
+		max-width: 960px;
+		margin: 0 auto;
+		padding: 0 1.25rem;
+		width: 100%;
+	}
+
+	header {
+		background-color: var(--card-bg);
+		border-bottom: 1px solid var(--border);
+		padding: 1rem 0;
+	}
+
+	.header-content {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		align-items: center;
+		gap: 1rem;
+	}
+
+	.site-title {
+		font-size: 1.35rem;
+		font-weight: 700;
+		color: #ffffff;
+		text-decoration: none;
+	}
+
+	.nav-links,
+	.footer-links {
+		list-style: none;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1.25rem;
+	}
+
+	.nav-links a,
+	.footer-links a {
+		color: var(--text-muted);
+		text-decoration: none;
+		font-size: 0.95rem;
+		transition: color 0.2s;
+	}
+
+	.nav-links a:hover,
+	.nav-links a.active,
+	.footer-links a:hover,
+	.footer-links a.active {
+		color: var(--accent);
+		font-weight: 600;
+	}
+
+	main {
+		flex: 1;
+		padding: 2.5rem 1.25rem;
+	}
+
+	h1 {
+		font-size: 2rem;
+		margin-bottom: 0.5rem;
+		color: #ffffff;
+	}
+
+	.intro {
+		color: var(--text-muted);
+		margin-bottom: 2rem;
+		font-size: 1.1rem;
+	}
+
+	.astro-card {
+		background-color: var(--card-bg);
+		border: 1px solid var(--border);
+		border-radius: 8px;
+		padding: 1.5rem;
+		margin-bottom: 2rem;
+	}
+
+	.astro-card h2 {
+		margin-bottom: 1rem;
+		color: #ffffff;
+	}
+
+	.exif-data {
+		list-style: none;
+		background-color: var(--bg);
+		border: 1px solid var(--border);
+		border-radius: 6px;
+		padding: 1rem;
+		margin-bottom: 1rem;
+		font-size: 0.95rem;
+	}
+
+	.exif-data li {
+		margin-bottom: 0.35rem;
+	}
+
+	.exif-data li:last-child {
+		margin-bottom: 0;
+	}
+
+	footer {
+		background-color: var(--card-bg);
+		border-top: 1px solid var(--border);
+		padding: 1.5rem 0;
+		margin-top: auto;
+		font-size: 0.9rem;
+		color: var(--text-muted);
+	}
+
+	.footer-content {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		align-items: center;
+		gap: 1rem;
+	}
+</style>
