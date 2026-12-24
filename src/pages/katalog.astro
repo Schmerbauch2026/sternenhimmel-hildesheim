@@ -1,0 +1,95 @@
+---
+import Layout from './layouts/Layout.astro';
+---
+
+<Layout title="Beobachtungskataloge" activePage="kataloge">
+	<h1>Beobachtungskataloge</h1>
+	<p class="intro">Wähle einen Katalog aus, um meine bisherigen Aufnahmen und Beobachtungen aus der Region Hildesheim zu durchsuchen.</p>
+
+	<div class="tab-buttons">
+		<button class="tab-link active" onclick="openKatalog(event, 'Messier')">Messier-Katalog</button>
+		<button class="tab-link" onclick="openKatalog(event, 'NGC')">NGC-Katalog</button>
+	</div>
+
+	<div id="Messier" class="tab-content" style="display: block;">
+		<article class="astro-card">
+			<h2>Messier-Objekte</h2>
+			<ul class="katalog-liste">
+				<li>
+					<a href="/messier/m31"><strong>M31</strong> – Andromedagalaxie (Spiralgalaxie)</a>
+				</li>
+			</ul>
+		</article>
+	</div>
+
+	<div id="NGC" class="tab-content" style="display: none;">
+		<article class="astro-card">
+			<h2>NGC-Objekte (New General Catalogue)</h2>
+			<p>Einträge folgen in Kürze.</p>
+		</article>
+	</div>
+</Layout>
+
+<style>
+	.tab-buttons {
+		display: flex;
+		gap: 0.5rem;
+		margin-bottom: 1.5rem;
+		border-bottom: 1px solid var(--border, #2a3441);
+		padding-bottom: 0.75rem;
+	}
+	.tab-link {
+		background: #0b0e17;
+		border: 1px solid var(--border, #2a3441);
+		color: inherit;
+		padding: 0.5rem 1.1rem;
+		border-radius: 6px;
+		cursor: pointer;
+		font-size: 0.95rem;
+		transition: all 0.2s ease;
+	}
+	.tab-link:hover {
+		border-color: var(--accent, #4da6ff);
+	}
+	.tab-link.active {
+		background: var(--accent, #2563eb);
+		border-color: var(--accent, #3b82f6);
+		color: #090c14;
+		font-weight: bold;
+	}
+	.katalog-liste {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+	}
+	.katalog-liste li {
+		padding: 0.75rem 0;
+		border-bottom: 1px solid var(--border, #1e293b);
+	}
+	.katalog-liste li:last-child {
+		border-bottom: none;
+	}
+	.katalog-liste a {
+		color: var(--accent, #60a5fa);
+		text-decoration: none;
+		font-size: 1.05rem;
+	}
+	.katalog-liste a:hover {
+		text-decoration: underline;
+	}
+</style>
+
+<script is:inline>
+	function openKatalog(evt, katalogName) {
+		const tabcontent = document.getElementsByClassName("tab-content");
+		for (let i = 0; i < tabcontent.length; i++) {
+			tabcontent[i].style.display = "none";
+		}
+		const tablinks = document.getElementsByClassName("tab-link");
+		for (let i = 0; i < tablinks.length; i++) {
+			tablinks[i].className = tablinks[i].className.replace(" active", "");
+		}
+		document.getElementById(katalogName).style.display = "block";
+		evt.currentTarget.className += " active";
+	}
+</script>
