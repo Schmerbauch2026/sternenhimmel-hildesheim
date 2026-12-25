@@ -1,0 +1,17 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "sternenhimmel-hildesheim",
+  "main": "./worker/index.js",
+  "compatibility_date": "2026-12-25",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "kv_namespaces": [
+    {
+      "binding": "VISITOR_COUNTS",
+      "id": "cb75d68d9330474f86cf12dd361060d7"
+    }
+  ]
+}
