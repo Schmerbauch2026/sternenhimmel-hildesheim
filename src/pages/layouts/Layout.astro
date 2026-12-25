@@ -40,9 +40,10 @@ const { title, activePage = '' } = Astro.props;
 			<div class="container footer-content">
 				<p>&copy; 2026 Sternenhimmel Hildesheim</p>
 
-				<!-- Zuverlässiger Besucherzähler als echter Text -->
 				<p style="background: #0b0e17; border: 1px solid var(--border); padding: 0.25rem 0.75rem; border-radius: 6px; font-size: 0.85rem;">
-					Besucher: <strong id="visit-count" style="color: var(--accent);">...</strong>
+					Seitenaufrufe: <strong id="visit-total" style="color: var(--accent);">...</strong>
+					<span aria-hidden="true"> · </span>
+					Heute: <strong id="visit-today" style="color: var(--accent);">...</strong>
 				</p>
 
 				<nav aria-label="Service-Navigation">
@@ -56,15 +57,22 @@ const { title, activePage = '' } = Astro.props;
 		</footer>
 
 		<script is:inline>
-			fetch('https://counterapi.dev')
-				.then(res => res.json())
-				.then(data => {
-					const el = document.getElementById('visit-count');
-					if (el && data.count) el.textContent = data.count;
+			fetch('/api/visitors')
+				.then((res) => {
+					if (!res.ok) throw new Error('Zähler nicht verfügbar');
+					return res.json();
+				})
+				.then((data) => {
+					const total = document.getElementById('visit-total');
+					const today = document.getElementById('visit-today');
+					if (total) total.textContent = Number(data.total).toLocaleString('de-DE');
+					if (today) today.textContent = Number(data.today).toLocaleString('de-DE');
 				})
 				.catch(() => {
-					const el = document.getElementById('visit-count');
-					if (el) el.textContent = '1';
+					const total = document.getElementById('visit-total');
+					const today = document.getElementById('visit-today');
+					if (total) total.textContent = '–';
+					if (today) today.textContent = '–';
 				});
 		</script>
 	</body>
